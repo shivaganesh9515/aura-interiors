@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-primary: #1E1E1E;
+  --color-brand-accent: rgb(160, 82, 0);
+  --color-brand-secondary: rgb(231, 212, 191);
+  --color-neutral-background: #F7F6F2;
+  --color-text-primary: #1E1E1E;
+  --color-text-secondary: #666666;
+  --color-nav-divider: #1E1E1E;
+  --color-card-accent-1: #e54f10;
+  --color-card-accent-2: #f6ebd9;
+  --color-card-accent-3: #2c3e50;
+  --color-card-accent-4: #7d7461;
+  --color-card-accent-5: #211f1e;
+  --font-primary: "Playfair Display", serif;
+  --font-secondary: "Inter Tight", "Helvetica", "Arial", sans-serif;
+  --radius-project: 24px;
+  --spacing-nav-height: 57.6px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-secondary);
+  background: var(--color-neutral-background);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scroll Reveal Animations */
+.animate-on-scroll-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-on-scroll-hidden[data-animation-direction="left"] {
+  transform: translateX(-50px);
+}
+
+.animate-on-scroll-hidden[data-animation-direction="right"] {
+  transform: translateX(50px);
+}
+
+.animate-on-scroll-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Spin Slow Animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Hero Cutout Effect */
+.hero-cutout {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+}
+
+@media (min-width: 768px) {
+  .hero-cutout {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+  }
+}
+
+/* Heading Stroke Effect */
+.heading-stroke {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgb(160, 82, 0);
+}
+
+/* Nav Hover Flip Effect */
+.nav-flip-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-flip-item .nav-flip-text {
+  transition: transform 0.5s ease-in-out;
+}
+
+.nav-flip-item:hover .nav-flip-text {
+  transform: translateY(-100%);
+}
+
+.nav-flip-item .nav-flip-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 26.6px;
+  transform: translateY(100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.nav-flip-item:hover .nav-flip-bg {
+  transform: translateY(0);
+}
+
+/* Project Card Hover Effects */
+.project-card:hover .card-title {
+  transform: translateY(-4px);
+}
+
+.project-card:hover .card-description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card:hover .project-cta {
+  opacity: 1;
+  transform: translateY(-8px);
+  transition-delay: 150ms;
+  visibility: visible;
+}
+
+.project-card:hover {
+  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile responsive for showcase */
+@media (max-width: 768px) {
+  #project-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: auto;
+    padding: 0 20px;
+  }
+
+  .project-card {
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 1rem;
+  }
+
+  .project-card:hover {
+    transform: translateY(-10px) !important;
+  }
+}
